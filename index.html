@@ -8,6 +8,10 @@
       name="description"
       content="Mint2Metal Technical Whitepaper: Bridging digital assets with physical commodity custody via Reserve-First architecture."
     />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
     <style>
       /* --- CSS VARIABLES & RESET --- */
       :root {
@@ -206,6 +210,27 @@
         }
         100% {
           transform: translateY(0px);
+        }
+      }
+
+      @keyframes glowPulse {
+        0% {
+          box-shadow: 0 0 10px rgba(59, 130, 246, 0.3);
+        }
+        50% {
+          box-shadow: 0 0 25px rgba(59, 130, 246, 0.6);
+        }
+        100% {
+          box-shadow: 0 0 10px rgba(59, 130, 246, 0.3);
+        }
+      }
+
+      @keyframes cardHover {
+        0% {
+          transform: translateY(0) scale(1);
+        }
+        100% {
+          transform: translateY(-10px) scale(1.02);
         }
       }
 
@@ -535,6 +560,254 @@
         border-radius: 4px;
       }
 
+      /* --- TEAM SECTION --- */
+      #team {
+        background: linear-gradient(
+          135deg,
+          rgba(8, 9, 10, 0.95) 0%,
+          rgba(15, 17, 21, 0.95) 100%
+        );
+        position: relative;
+        overflow: hidden;
+        padding: 120px 0;
+      }
+
+      #team::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-image: radial-gradient(
+            circle at 20% 80%,
+            rgba(59, 130, 246, 0.1) 0%,
+            transparent 50%
+          ),
+          radial-gradient(
+            circle at 80% 20%,
+            rgba(192, 192, 192, 0.1) 0%,
+            transparent 50%
+          );
+        z-index: 0;
+      }
+
+      #team .container {
+        position: relative;
+        z-index: 1;
+      }
+
+      .team-title {
+        text-align: center;
+        margin-bottom: 3.5rem;
+      }
+
+      .team-title h2 {
+        font-size: 2.5rem;
+        background: linear-gradient(135deg, var(--primary), var(--accent));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        display: inline-block;
+        margin-bottom: 1rem;
+      }
+
+      .team-title p {
+        font-size: 1.1rem;
+        max-width: 600px;
+        margin: 0 auto;
+        color: var(--text-muted);
+      }
+
+      .team-members {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2.5rem;
+        margin-top: 2rem;
+      }
+
+      .team-member-card {
+        background: rgba(22, 25, 31, 0.7);
+        backdrop-filter: blur(15px);
+        border-radius: 20px;
+        padding: 2.5rem;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        text-align: center;
+        transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        position: relative;
+        overflow: hidden;
+        animation: fadeInUp 0.8s ease-out forwards;
+      }
+
+      .team-member-card:nth-child(1) {
+        animation-delay: 0.1s;
+      }
+
+      .team-member-card:nth-child(2) {
+        animation-delay: 0.3s;
+      }
+
+      .team-member-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, var(--accent), var(--primary));
+        border-radius: 20px 20px 0 0;
+      }
+
+      .team-member-card:hover {
+        transform: translateY(-15px) scale(1.03);
+        border-color: rgba(255, 255, 255, 0.2);
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5),
+          0 0 30px rgba(59, 130, 246, 0.3);
+        animation: cardHover 0.5s ease-out forwards;
+      }
+
+      .member-avatar {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        margin: 0 auto 1.5rem;
+        background: linear-gradient(
+          135deg,
+          rgba(59, 130, 246, 0.2),
+          rgba(192, 192, 192, 0.2)
+        );
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 3px solid rgba(255, 255, 255, 0.1);
+        position: relative;
+        overflow: hidden;
+        transition: all 0.5s ease;
+      }
+
+      .team-member-card:hover .member-avatar {
+        transform: scale(1.1) rotate(5deg);
+        border-color: var(--accent);
+        box-shadow: 0 0 25px var(--accent-glow);
+        animation: glowPulse 2s infinite;
+      }
+
+      .member-avatar i {
+        font-size: 3.5rem;
+        color: rgba(255, 255, 255, 0.8);
+        transition: all 0.5s ease;
+      }
+
+      .team-member-card:hover .member-avatar i {
+        color: var(--primary);
+        transform: scale(1.1);
+      }
+
+      .member-name {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #fff;
+        margin-bottom: 0.5rem;
+        background: linear-gradient(135deg, #fff, var(--primary));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .member-role {
+        font-size: 1rem;
+        color: var(--accent);
+        margin-bottom: 1.5rem;
+        font-weight: 600;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        position: relative;
+        display: inline-block;
+        padding: 5px 15px;
+        background: rgba(59, 130, 246, 0.1);
+        border-radius: 20px;
+        border: 1px solid rgba(59, 130, 246, 0.2);
+      }
+
+      .member-description {
+        color: var(--text-muted);
+        margin-bottom: 1.5rem;
+        font-size: 0.95rem;
+        line-height: 1.6;
+      }
+
+      .member-contact {
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 12px;
+        padding: 1rem;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        transition: all 0.3s ease;
+      }
+
+      .team-member-card:hover .member-contact {
+        background: rgba(59, 130, 246, 0.1);
+        border-color: rgba(59, 130, 246, 0.3);
+      }
+
+      .contact-label {
+        font-size: 0.8rem;
+        color: var(--text-muted);
+        margin-bottom: 0.5rem;
+        display: block;
+      }
+
+      .contact-email {
+        color: var(--primary);
+        font-weight: 600;
+        font-size: 0.9rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        transition: all 0.3s ease;
+        word-break: break-all;
+      }
+
+      .contact-email i {
+        font-size: 1rem;
+      }
+
+      .contact-email:hover {
+        color: var(--accent);
+        transform: translateY(-2px);
+      }
+
+      .team-quote {
+        text-align: center;
+        margin-top: 4rem;
+        padding: 2rem;
+        background: rgba(255, 255, 255, 0.03);
+        border-radius: 16px;
+        border-left: 4px solid var(--accent);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .team-quote::before {
+        content: "\201C";
+        position: absolute;
+        top: -20px;
+        left: 20px;
+        font-size: 6rem;
+        color: rgba(59, 130, 246, 0.1);
+        font-family: serif;
+        line-height: 1;
+      }
+
+      .team-quote p {
+        font-size: 1.2rem;
+        font-style: italic;
+        color: var(--text-main);
+        margin-bottom: 0;
+        position: relative;
+        z-index: 1;
+      }
+
       /* --- FOOTER & DISCLAIMER --- */
       footer {
         background: #000;
@@ -582,6 +855,15 @@
           height: 40px;
           font-size: 1.2rem;
         }
+        .team-members {
+          grid-template-columns: 1fr;
+        }
+        .team-member-card {
+          padding: 2rem;
+        }
+        .team-title h2 {
+          font-size: 2rem;
+        }
       }
 
       /* SVG Icon styling */
@@ -613,6 +895,7 @@
           <li><a href="#solution">Solution</a></li>
           <li><a href="#architecture">Architecture</a></li>
           <li><a href="#token">DST Token</a></li>
+          <li><a href="#team">Team</a></li>
           <li><a href="#roadmap">Roadmap</a></li>
         </ul>
       </div>
@@ -1058,6 +1341,72 @@
               </p>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEW TEAM SECTION -->
+    <section id="team" class="section">
+      <div class="container">
+        <div class="team-title">
+          <h2>Our Founding Team</h2>
+          <p>
+            The visionaries behind Mint2Metal Protocol, combining expertise in
+            blockchain technology, financial systems, and regulatory compliance
+            to build a trusted bridge between digital and physical assets.
+          </p>
+        </div>
+
+        <div class="team-members">
+          <div class="team-member-card">
+            <div class="member-avatar">
+              <i class="fas fa-user-tie"></i>
+            </div>
+            <h3 class="member-name">Teja Karanam</h3>
+            <div class="member-role">Co-Founder & Technical Lead</div>
+            <p class="member-description">
+              Blockchain architect with expertise in smart contract development
+              and decentralized systems. Leads the technical implementation of
+              the Mint2Metal protocol with a focus on security and scalability.
+            </p>
+            <div class="member-contact">
+              <span class="contact-label">Contact Email</span>
+              <a href="mailto:tejakaranam76252@gmail.com" class="contact-email">
+                <i class="fas fa-envelope"></i> tejakaranam76252@gmail.com
+              </a>
+            </div>
+          </div>
+
+          <div class="team-member-card">
+            <div class="member-avatar">
+              <i class="fas fa-chart-line"></i>
+            </div>
+            <h3 class="member-name">Pooja Chandwani</h3>
+            <div class="member-role">Co-Founder & Strategy Lead</div>
+            <p class="member-description">
+              Financial strategist specializing in commodity markets and
+              regulatory frameworks. Drives business development, partnerships,
+              and compliance strategy for the Mint2Metal ecosystem.
+            </p>
+            <div class="member-contact">
+              <span class="contact-label">Contact Email</span>
+              <a
+                href="mailto:poojachandwani2005@gmail.com"
+                class="contact-email"
+              >
+                <i class="fas fa-envelope"></i> poojachandwani2005@gmail.com
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="team-quote">
+          <p>
+            "Our mission is to create a transparent, secure bridge between the
+            digital and physical worlds of finance. By combining blockchain's
+            trustless nature with real-world asset custody, we're building the
+            future of commodity investment."
+          </p>
         </div>
       </div>
     </section>
